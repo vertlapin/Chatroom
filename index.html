@@ -15,5 +15,18 @@
   <main class="home-main">
     <img src="images/chatroom.jpg" alt="Chatroom">
   </main>
+  <audio id="bgm" src="song.mp3" autoplay loop></audio>
+  <script>
+    // Browsers block sound until the visitor interacts, so retry on first click/tap/key.
+    var a = document.getElementById("bgm");
+    a.play().catch(function () {
+      ["click","touchstart","keydown"].forEach(function (ev) {
+        document.addEventListener(ev, function once() {
+          a.play();
+          document.removeEventListener(ev, once);
+        });
+      });
+    });
+  </script>
 </body>
 </html>
