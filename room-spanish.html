@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spanish Room - Chatroom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="chat-page" data-room="#Spanish_Room" data-key="spanish">
+  <nav class="topbar">
+    <a href="index.html">HOME</a>
+    <a href="chats.html" class="active">CHATS</a>
+    <a href="info.html">INFO</a>
+  </nav>
+
+  <div class="crumbs"><a href="index.html">Home</a> &gt; <a href="chats.html">Chatrooms</a> &gt; Spanish Room</div>
+  <div class="banner">
+    <div>
+      <strong>Welcome to the Spanish Room</strong>
+      Buenos días, Latinoamérica. Y al resto del mundo, supongo que hola.
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:12px; max-width:900px;">
+    <div class="green-bar">Chat</div>
+    <div class="chat-layout">
+      <section class="chat-main">
+        <div class="chat-box" id="chat-box"></div>
+        <form class="send-row" id="send-form">
+          <input type="text" id="msg" autocomplete="off" placeholder="Type a message">
+          <button class="btn" type="submit">Send</button>
+        </form>
+      </section>
+      <aside class="side-col">
+        <h3>People Chatting</h3>
+        <ul class="side-list" id="people"></ul>
+        <h3>Chat Rooms</h3>
+        <ul class="side-list">
+        <li><a href="room-confession.html">#Confession_Room</a></li>
+        <li><a href="room-usa.html">#USA_Room</a></li>
+        <li><a href="room-spanish.html" class="current">#Spanish_Room</a></li>
+        <li><a href="room-love.html">#Love_is_in_the_Air</a></li>
+        <li><a href="room-french.html">#French_Room</a></li>
+        <li><a href="room-japan.html">#I_Love_Japan</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Nickname popup -->
+  <div class="overlay">
+    <form class="nick-box">
+      <h4>Enter a Nickname</h4>
+      <div class="nick-row">
+        <label for="nick-input">Nickname</label>
+        <input type="text" id="nick-input" maxlength="20" autocomplete="off">
+      </div>
+      <div class="ok-row"><button class="btn" id="nick-ok" type="submit">OK</button></div>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

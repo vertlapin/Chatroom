@@ -1,0 +1,104 @@
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Verdana, Tahoma, Arial, sans-serif;
+  font-size: 13px;
+  color: #333;
+  background: #fcc7db;
+}
+a { color: #333; }
+
+/* ---------- Top bar (left aligned) ---------- */
+.topbar { background: #000; display: flex; justify-content: flex-start; padding-left: 100px; }
+.topbar a {
+  color: #fff; text-decoration: none; font-weight: bold; font-size: 12px;
+  padding: 10px 16px; border-right: 1px solid #333;
+}
+.topbar a:hover, .topbar a.active { background: #e0689b; color: #fff; }
+
+/* ---------- Home ---------- */
+.home-main { display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 38px); padding: 20px; }
+.home-main img { max-width: 100%; max-height: 80vh; display: block; }
+
+/* ---------- Info ---------- */
+.page-box { max-width: 700px; margin: 40px auto; background: #fff; padding: 24px 30px; line-height: 1.6; }
+.page-box h1 { color: #b03a73; margin-top: 0; }
+
+/* ---------- Green headers ---------- */
+.green-bar {
+  background: #e0689b; color: #fff; font-size: 18px; font-weight: bold;
+  padding: 8px 14px; border-radius: 6px 6px 0 0;
+}
+
+/* ---------- Chatrooms list ---------- */
+.wrap { max-width: 900px; margin: 30px auto; padding: 0 12px; }
+.panel { background: #fde3ed; padding-bottom: 16px; }
+.room {
+  display: flex; gap: 14px; padding: 14px;
+  align-items: flex-start;
+}
+.room-badge {
+  flex: 0 0 150px; height: 100px; display: flex; align-items: center; justify-content: center;
+  text-align: center; font-size: 13px; color: #b03a73;
+  background: linear-gradient(135deg, #fff0f6, #f4a9c6);
+}
+.room .more { display:inline-block; margin-top:6px; font-size:12px; color:#b03a73; }
+.room small { color: #b03a73; text-decoration: underline; }
+.room h2 { margin: 2px 0 4px; font-size: 14px; }
+.room h2 a { color: #000; }
+.room p { margin: 0; line-height: 1.4; }
+
+/* ---------- Chat page ---------- */
+.crumbs { padding: 8px 12px; font-size: 11px; color: #b03a73; }
+.crumbs a { color: #b03a73; }
+.banner { background: #fff0f6; display: flex; gap: 12px; align-items: center; padding: 10px 14px; margin: 0 12px; }
+.banner strong { display: block; font-size: 14px; color: #000; }
+.chat-layout { display: grid; grid-template-columns: 1fr 190px; gap: 12px; margin: 12px; }
+.chat-main { background: #fde3ed; padding: 0 0 12px; }
+.chat-box {
+  background: #fff; border: 1px solid #aaa; margin: 12px; height: 340px;
+  overflow-y: auto; padding: 6px; position: relative;
+}
+.chat-box .sys { color: #b03a73; }
+.chat-box .me { color: #000; }
+.chat-box .me b { color: #b03a73; }
+.send-row { display: flex; gap: 8px; padding: 0 12px; }
+.send-row input { flex: 1; padding: 6px; border: 1px solid #aaa; }
+.btn {
+  background: #e0689b; color: #fff; font-weight: bold; border: 0;
+  padding: 6px 22px; border-radius: 4px; cursor: pointer;
+}
+.btn:hover { background: #c84d83; }
+.side-col h3 {
+  margin: 0; background: #e0689b; color: #fff; padding: 8px 10px;
+  font-size: 13px; border-radius: 6px 6px 0 0;
+}
+.side-list { background: #fff; border: 1px solid #e0689b; list-style: none; margin: 0 0 12px; padding: 6px; min-height: 110px; }
+.side-list li { padding: 2px 0; }
+.side-list a { text-decoration: none; }
+.side-list a:hover { color: #b03a73; text-decoration: underline; }
+.side-list a.current { font-weight: bold; color: #b03a73; }
+
+/* ---------- Nickname popup ---------- */
+.overlay {
+  position: fixed; inset: 0; background: rgba(255,255,255,.6);
+  display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+.joined .overlay { display: none; }
+.nick-box { background: #e0689b; padding: 16px 18px; width: 340px; border: 1px solid #b03a73; color: #fff; }
+.nick-box label { font-weight: bold; }
+.nick-row { background: #e0689b; display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+.nick-row input { flex: 1; padding: 5px; border: 1px solid #aaa; }
+.nick-box .ok-row { text-align: right; margin-top: 10px; }
+.nick-box .btn { background: #e0689b; border: 3px solid #fff; padding: 4px 18px; }
+.nick-box h4 { margin: 0; font-size: 14px; }
+
+@media (max-width: 640px) {
+  .topbar { padding-left: 0; }
+  .chat-layout { grid-template-columns: 1fr; }
+  .room-badge { flex-basis: 80px; }
+}
+
+/* Messages from simulated users */
+.chat-box .other b { color: #6b3a8c; }
