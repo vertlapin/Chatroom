@@ -34,7 +34,7 @@
   /* ---------- Optional room music + sound button ---------- */
   var musicSrc = body.getAttribute("data-music");
   var audio = null, muteBtn = null, soundOn = true;
-  if (musicSrc) { audio = new Audio(musicSrc); audio.loop = true; }
+  if (musicSrc) { audio = new Audio(musicSrc); audio.loop = body.getAttribute("data-music-loop") !== "false"; }
   if (audio || videoEl) {
     muteBtn = document.createElement("button");
     muteBtn.type = "button";
