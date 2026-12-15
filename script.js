@@ -12,53 +12,72 @@
   var room = body.getAttribute("data-room");
   var key = body.getAttribute("data-key");
 
-  /* ---------- Optional media (picture or video) at the top of the chat box ---------- */
+  /* ---------- Optional media (picture or video) filling the chat box ---------- */
   var mediaSrc = body.getAttribute("data-media");
   var mediaType = body.getAttribute("data-media-type") || "image";
+  var videoEl = null;
   var log = document.createElement("div");
   log.className = "chat-log";
   if (mediaSrc) {
     var m = document.createElement("div");
     m.className = "chat-media";
     m.innerHTML = mediaType === "video"
-      ? '<video src="' + mediaSrc + '" autoplay muted loop playsinline controls></video>'
+      ? '<video src="' + mediaSrc + '" muted loop playsinline preload="auto"></video>'
       : '<img src="' + mediaSrc + '" alt="">';
+    videoEl = m.querySelector("video");
     box.appendChild(m);
     box.classList.add("has-media");
+    if (videoEl) box.classList.add("has-video");
   }
   box.appendChild(log);
 
-  /* ---------- Optional room music (starts once the nickname is entered) ---------- */
+  /* ---------- Optional room music + sound button ---------- */
   var musicSrc = body.getAttribute("data-music");
-  var audio = null, muteBtn = null;
-  if (musicSrc) {
-    audio = new Audio(musicSrc);
-    audio.loop = true;
+  var audio = null, muteBtn = null, soundOn = true;
+  if (musicSrc) { audio = new Audio(musicSrc); audio.loop = true; }
+  if (audio || videoEl) {
     muteBtn = document.createElement("button");
     muteBtn.type = "button";
     muteBtn.className = "btn mute-btn";
-    muteBtn.textContent = "Music: on";
+    muteBtn.textContent = "Sound: on";
     muteBtn.style.display = "none";
     document.getElementById("send-form").appendChild(muteBtn);
     muteBtn.addEventListener("click", function () {
-      if (audio.paused) { audio.play(); muteBtn.textContent = "Music: on"; }
-      else { audio.pause(); muteBtn.textContent = "Music: off"; }
+      soundOn = !soundOn;
+      if (audio) { if (soundOn) audio.play(); else audio.pause(); }
+      if (videoEl) { videoEl.muted = !soundOn; if (soundOn) videoEl.play(); }
+      muteBtn.textContent = soundOn ? "Sound: on" : "Sound: off";
     });
   }
-  function startMusic() {
-    if (!audio) return;
+  /* Starts after the nickname is entered (the OK click counts as the visitor's permission for sound) */
+  function startMedia() {
+    if (!audio && !videoEl) return;
     muteBtn.style.display = "";
-    var p = audio.play();
-    if (p && p.catch) {
-      p.catch(function () {
-        // Browser blocked it: start on the next click/tap/key
-        ["click", "touchstart", "keydown"].forEach(function (ev) {
-          document.addEventListener(ev, function once() {
-            audio.play();
-            document.removeEventListener(ev, once);
+    if (audio) {
+      var p = audio.play();
+      if (p && p.catch) {
+        p.catch(function () {
+          ["click", "touchstart", "keydown"].forEach(function (ev) {
+            document.addEventListener(ev, function once() {
+              audio.play();
+              document.removeEventListener(ev, once);
+            });
           });
         });
-      });
+      }
+    }
+    if (videoEl) {
+      videoEl.muted = false;
+      var v = videoEl.play();
+      if (v && v.catch) {
+        v.catch(function () {
+          // Browser refused sound: play silently and let the visitor press the Sound button
+          videoEl.muted = true;
+          videoEl.play();
+          soundOn = false;
+          muteBtn.textContent = "Sound: off";
+        });
+      }
     }
   }
 
@@ -123,7 +142,8 @@
       "hola a todos, ¿cómo están?", "buenas noches desde México", "¿alguien más tiene hambre? yo quiero tacos", "¡qué calor hace hoy!",
       "estoy aprendiendo inglés, pero aquí hablo español", "saludos desde Argentina", "¿alguien tiene el nuevo cd de Shakira? pásenlo",
       "mira esta canción {yt:shakira+hips+dont+lie}", "¿de dónde son todos? yo soy de Chile", "asl? jaja", "busco a alguien que le guste el fútbol y la salsa",
-      "uf, me muero de sueño", "alguien tiene buena música? mándame el link {dl}", "{yt:reggaeton+clasico+2000s} que recuerdos"
+      "uf, me muero de sueño", "alguien tiene buena música? mándame el link {dl}", "{yt:reggaeton+clasico+2000s} que recuerdos",
+      "yo soy kani kani kani", "hola soy tu morenito19", "jajaja kani kani kani", "este video me tiene muerto jaja", "pon el video otra vez jaja"
     ],
     love: [
       "anyone have a good first date story?", "i think i'm falling for my best friend", "love is complicated, honestly",
@@ -232,7 +252,7 @@
   function enter(name) {
     nick = name;
     body.classList.add("joined");
-    startMusic();
+    startMedia();
 
     var pool = NAMES.filter(function (n) { return n.toLowerCase() !== nick.toLowerCase(); });
     pool.sort(function () { return Math.random() - 0.5; });

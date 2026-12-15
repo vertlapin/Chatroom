@@ -131,3 +131,6 @@ a { color: #333; }
 .chat-box.has-media .chat-log .action { color: #d9c2ff; }
 .chat-box.has-media .chat-log a,
 .chat-box.has-media .chat-log .fakelink { color: #ffd1e6; }
+
+/* Bright videos need a darker tint so the chat stays readable */
+.chat-box.has-video .chat-log { background: rgba(0, 0, 0, 0.55); }
