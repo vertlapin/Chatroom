@@ -39,8 +39,19 @@ a { color: #333; }
   align-items: flex-start;
 }
 .room-badge {
-  flex: 0 0 150px; height: 100px; display: flex; align-items: center; justify-content: center;
-  text-align: center; font-size: 13px; color: #b03a73;
+  flex: 0 0 150px;
+  width: 150px;
+  min-width: 150px;
+  max-width: 150px;
+  height: 100px;
+  object-fit: cover;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  color: #b03a73;
   background: linear-gradient(135deg, #fff0f6, #f4a9c6);
 }
 .room .more { display:inline-block; margin-top:6px; font-size:12px; color:#b03a73; }
